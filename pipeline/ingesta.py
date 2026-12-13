@@ -31,7 +31,7 @@ NOMBRES = {
     "placsp": "Perfiles del contratante alojados en PLACSP",
     "agregadas": "Plataformas autonómicas agregadas a PLACSP (sin menores)",
 }
-AGENTE = "cibercontratacion-abierta/1.0 (+https://github.com/pedri77/cibercontratacion-abierta)"
+AGENTE = "cibercontratacion-abierta/1.0 research"
 LIMITE = 6 * 1024**3
 ATOM = "{http://www.w3.org/2005/Atom}"
 
