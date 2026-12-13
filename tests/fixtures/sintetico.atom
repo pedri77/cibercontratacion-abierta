@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Datos SINTÉTICOS para pruebas: organismos, empresas, NIF e importes inventados. -->
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:cac-place-ext="urn:dgpe:names:draft:codice-place-ext:schema:xsd:CommonAggregateComponents-2"
+      xmlns:cbc-place-ext="urn:dgpe:names:draft:codice-place-ext:schema:xsd:CommonBasicComponents-2"
+      xmlns:cac="urn:dgpe:names:draft:codice:schema:xsd:CommonAggregateComponents-2"
+      xmlns:cbc="urn:dgpe:names:draft:codice:schema:xsd:CommonBasicComponents-2">
+  <title>Prueba</title>
+  <entry>
+    <id>https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/1001</id>
+    <link href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=SINTETICO1"/>
+    <title>Servicio de centro de operaciones de seguridad (SOC)</title>
+    <updated>2026-11-03T10:00:00.000+01:00</updated>
+    <cac-place-ext:ContractFolderStatus>
+      <cbc:ContractFolderID>EXP-SINT-1</cbc:ContractFolderID>
+      <cbc-place-ext:ContractFolderStatusCode>ADJ</cbc-place-ext:ContractFolderStatusCode>
+      <cac-place-ext:LocatedContractingParty>
+        <cac:Party><cac:PartyName><cbc:Name>Ayuntamiento de Villaejemplo</cbc:Name></cac:PartyName></cac:Party>
+      </cac-place-ext:LocatedContractingParty>
+      <cac:ProcurementProject>
+        <cbc:Name>Servicio de centro de operaciones de seguridad (SOC) para el ayuntamiento</cbc:Name>
+        <cbc:TypeCode>2</cbc:TypeCode>
+        <cac:BudgetAmount>
+          <cbc:EstimatedOverallContractAmount currencyID="EUR">240000</cbc:EstimatedOverallContractAmount>
+          <cbc:TotalAmount currencyID="EUR">145200</cbc:TotalAmount>
+          <cbc:TaxExclusiveAmount currencyID="EUR">120000</cbc:TaxExclusiveAmount>
+        </cac:BudgetAmount>
+        <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>72222300</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+        <cac:RealizedLocation><cbc:CountrySubentity>Madrid</cbc:CountrySubentity><cbc:CountrySubentityCode>ES300</cbc:CountrySubentityCode></cac:RealizedLocation>
+      </cac:ProcurementProject>
+      <cac:TenderResult>
+        <cbc:ResultCode>8</cbc:ResultCode>
+        <cac:WinningParty>
+          <cac:PartyIdentification><cbc:ID schemeName="NIF">B00000000</cbc:ID></cac:PartyIdentification>
+          <cac:PartyName><cbc:Name>Empresa Sintética de Seguridad, S.L.</cbc:Name></cac:PartyName>
+        </cac:WinningParty>
+        <cac:AwardedTenderedProject><cac:LegalMonetaryTotal><cbc:TaxExclusiveAmount currencyID="EUR">99000</cbc:TaxExclusiveAmount></cac:LegalMonetaryTotal></cac:AwardedTenderedProject>
+      </cac:TenderResult>
+      <cac:TenderResult>
+        <cbc:ResultCode>8</cbc:ResultCode>
+        <cac:WinningParty>
+          <cac:PartyIdentification><cbc:ID schemeName="NIF">00000000T</cbc:ID></cac:PartyIdentification>
+          <cac:PartyName><cbc:Name>Nombre Inventado Apellido</cbc:Name></cac:PartyName>
+        </cac:WinningParty>
+      </cac:TenderResult>
+      <cac:TenderingProcess>
+        <cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-10-20</cbc:EndDate></cac:TenderSubmissionDeadlinePeriod>
+      </cac:TenderingProcess>
+      <cac-place-ext:ValidNoticeInfo>
+        <cbc-place-ext:NoticeTypeCode>DOC_CN</cbc-place-ext:NoticeTypeCode>
+        <cac-place-ext:AdditionalPublicationStatus>
+          <cac-place-ext:AdditionalPublicationDocumentReference><cbc:IssueDate>2026-10-01</cbc:IssueDate></cac-place-ext:AdditionalPublicationDocumentReference>
+        </cac-place-ext:AdditionalPublicationStatus>
+      </cac-place-ext:ValidNoticeInfo>
+    </cac-place-ext:ContractFolderStatus>
+  </entry>
+  <entry>
+    <id>https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/1002</id>
+    <link href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=SINTETICO2"/>
+    <title>Suministro de mobiliario escolar</title>
+    <updated>2026-11-04T10:00:00.000+01:00</updated>
+    <cac-place-ext:ContractFolderStatus>
+      <cbc:ContractFolderID>EXP-SINT-2</cbc:ContractFolderID>
+      <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+      <cac:ProcurementProject>
+        <cbc:Name>Suministro de mobiliario escolar</cbc:Name>
+        <cbc:TypeCode>1</cbc:TypeCode>
+        <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>39160000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+      </cac:ProcurementProject>
+    </cac-place-ext:ContractFolderStatus>
+  </entry>
+  <entry>
+    <id>https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/1001</id>
+    <link href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=SINTETICO1"/>
+    <title>Versión anterior del mismo expediente</title>
+    <updated>2026-10-01T10:00:00.000+01:00</updated>
+    <cac-place-ext:ContractFolderStatus>
+      <cbc:ContractFolderID>EXP-SINT-1</cbc:ContractFolderID>
+      <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+      <cac:ProcurementProject>
+        <cbc:Name>Servicio de centro de operaciones de seguridad (SOC) para el ayuntamiento</cbc:Name>
+        <cbc:TypeCode>2</cbc:TypeCode>
+      </cac:ProcurementProject>
+    </cac-place-ext:ContractFolderStatus>
+  </entry>
+  <entry>
+    <id>https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/1003</id>
+    <link href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=SINTETICO3"/>
+    <title>Licencias antivirus</title>
+    <updated>2026-11-05T10:00:00.000+01:00</updated>
+    <cac-place-ext:ContractFolderStatus>
+      <cbc:ContractFolderID>EXP-SINT-3</cbc:ContractFolderID>
+      <cbc-place-ext:ContractFolderStatusCode>EV</cbc-place-ext:ContractFolderStatusCode>
+      <cac:ProcurementProject>
+        <cbc:Name>Contrato de mantenimiento informático, contacto 00000000T o persona@example.com</cbc:Name>
+        <cbc:TypeCode>1</cbc:TypeCode>
+      </cac:ProcurementProject>
+      <cac:ProcurementProjectLot>
+        <cbc:ID>1</cbc:ID>
+        <cac:ProcurementProject>
+          <cbc:Name>Lote 1: licencias de software</cbc:Name>
+          <cac:BudgetAmount><cbc:TaxExclusiveAmount currencyID="EUR">1000</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+          <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>48761000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+        </cac:ProcurementProject>
+      </cac:ProcurementProjectLot>
+      <cac:ProcurementProjectLot>
+        <cbc:ID>2</cbc:ID>
+        <cac:ProcurementProject>
+          <cbc:Name>Lote 2: soporte</cbc:Name>
+          <cac:BudgetAmount><cbc:TaxExclusiveAmount currencyID="EUR">500.5</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+        </cac:ProcurementProject>
+      </cac:ProcurementProjectLot>
+    </cac-place-ext:ContractFolderStatus>
+  </entry>
+</feed>

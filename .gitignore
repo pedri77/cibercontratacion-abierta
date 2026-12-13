@@ -1,0 +1,5 @@
+__pycache__/
+lotes/
+*.zip
+.DS_Store
+web/datos/muestra-local.json

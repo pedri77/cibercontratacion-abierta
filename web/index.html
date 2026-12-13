@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CiberContratación · Qué compra el sector público español en ciberseguridad</title>
+<meta name="description" content="Licitaciones públicas de ciberseguridad en España, con datos abiertos de la Plataforma de Contratación del Sector Público: quién compra, qué compra, por cuánto y quién gana. Actualizado cada semana.">
+<link rel="canonical" href="https://pedri77.github.io/cibercontratacion-abierta/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="CiberContratación · licitaciones públicas de ciberseguridad">
+<meta property="og:description" content="Quién compra ciberseguridad en el sector público español, qué compra, por cuánto y quién gana. Datos abiertos de PLACSP, actualizados cada semana.">
+<meta property="og:url" content="https://pedri77.github.io/cibercontratacion-abierta/">
+<meta property="og:image" content="https://pedri77.github.io/cibercontratacion-abierta/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CiberContratación: licitaciones públicas de ciberseguridad en España">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3efe4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#explorador">Ir al explorador</a>
+
+<header class="cabecera">
+  <div class="ancho cabecera-fila">
+    <a class="marca" href="./" aria-label="CiberContratación, inicio">Ciber<span>Contratación</span></a>
+    <nav aria-label="Secciones">
+      <a href="#panorama">Panorama</a>
+      <a href="#explorador">Explorador</a>
+      <a href="#organismos">Organismos</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#metodo">Método</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="portada ancho">
+    <p class="antetitulo mono">Datos abiertos · Plataforma de Contratación del Sector Público</p>
+    <h1>Qué compra el sector público español en ciberseguridad</h1>
+    <p class="entradilla">Cada licitación de ciberseguridad publicada en la Plataforma de Contratación del Sector Público y en las plataformas autonómicas que agrega: quién la convoca, qué pide, por cuánto y quién se la lleva. Con enlace al anuncio oficial y las reglas de clasificación a la vista.</p>
+    <dl class="cifras" id="cifras" aria-live="polite">
+      <div><dt>Licitaciones</dt><dd class="mono" data-cifra="total">·</dd></div>
+      <div><dt>Presupuesto licitado, sin IVA</dt><dd class="mono" data-cifra="importe">·</dd></div>
+      <div><dt>Organismos que compran</dt><dd class="mono" data-cifra="organos">·</dd></div>
+      <div><dt>Empresas adjudicatarias</dt><dd class="mono" data-cifra="empresas">·</dd></div>
+    </dl>
+    <p class="sello mono" id="sello">Cargando datos…</p>
+  </section>
+
+  <section id="panorama" class="bloque ancho">
+    <div class="bloque-cab">
+      <h2>Panorama</h2>
+      <div class="interruptor" role="group" aria-label="Medida de los gráficos">
+        <button type="button" data-medida="n" aria-pressed="true">Licitaciones</button>
+        <button type="button" data-medida="importe" aria-pressed="false">Importe</button>
+      </div>
+    </div>
+    <figure class="figura">
+      <figcaption>Por mes de publicación</figcaption>
+      <div id="g-meses" class="grafico"></div>
+    </figure>
+    <div class="dos">
+      <figure class="figura">
+        <figcaption>Por tipo de servicio</figcaption>
+        <div id="g-categorias" class="grafico"></div>
+      </figure>
+      <figure class="figura">
+        <figcaption>Por comunidad autónoma del lugar de ejecución</figcaption>
+        <div id="g-ccaa" class="grafico"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="explorador" class="bloque ancho">
+    <div class="bloque-cab">
+      <h2>Explorador</h2>
+      <button type="button" class="boton-sec" id="csv">Descargar CSV</button>
+    </div>
+    <form class="filtros" id="filtros" role="search" onsubmit="return false">
+      <label class="filtro-texto">Buscar<input type="search" name="q" placeholder="SOC, cortafuegos, Ayuntamiento de…" autocomplete="off"></label>
+      <label>Tipo<select name="categoria"><option value="">Todos</option></select></label>
+      <label>Estado<select name="estado"><option value="">Todos</option></select></label>
+      <label>Comunidad<select name="ccaa"><option value="">Todas</option></select></label>
+      <label>Año<select name="anio"><option value="">Todos</option></select></label>
+      <label>Orden<select name="orden">
+        <option value="fecha">Más recientes</option>
+        <option value="importe">Mayor importe</option>
+      </select></label>
+    </form>
+    <p class="recuento mono" id="recuento" aria-live="polite"></p>
+    <ol class="lista" id="lista"></ol>
+    <div class="paginas" id="paginas"></div>
+  </section>
+
+  <section id="organismos" class="bloque ancho">
+    <h2>Organismos que más compran</h2>
+    <p class="nota">Por presupuesto licitado sin IVA. Un mismo organismo puede aparecer con nombres distintos si así lo publica.</p>
+    <div id="t-organismos" class="ranking"></div>
+  </section>
+
+  <section id="empresas" class="bloque ancho">
+    <h2>Empresas que más ganan</h2>
+    <p class="nota">Por importe adjudicado sin IVA en las licitaciones de esta web. <span id="nota-personas"></span></p>
+    <div id="t-empresas" class="ranking"></div>
+  </section>
+
+  <aside class="licitante ancho" aria-labelledby="licitante-t">
+    <p class="antetitulo mono">Del mismo autor</p>
+    <h2 id="licitante-t">¿Vas a presentarte a una de estas licitaciones?</h2>
+    <p><strong>Licitante</strong> lleva esto un paso más allá: lee los pliegos y traza cada requisito hasta su fuente, para decidir si licitar y preparar la oferta sin perder nada por el camino. Está en desarrollo, con acceso bajo petición.</p>
+    <p id="licitante-enlace"></p>
+  </aside>
+
+  <section id="metodo" class="bloque ancho metodo">
+    <h2>Método</h2>
+    <div class="dos">
+      <div>
+        <h3>De dónde salen los datos</h3>
+        <p>De los archivos de datos abiertos que publica el Ministerio de Hacienda con todos los anuncios de la Plataforma de Contratación del Sector Público (PLACSP), en formato CODICE:</p>
+        <ul id="fuentes"></ul>
+        <p>Cada semana se descargan el mes en curso y el anterior, se recorren todos los anuncios y se guardan solo los de ciberseguridad. De cada expediente queda su última versión.</p>
+        <h3>Qué cuenta como ciberseguridad</h3>
+        <p>Una licitación entra si cumple una de estas tres condiciones. El texto se compara sin tildes, en minúsculas y por palabras completas, con el título del expediente y los de sus lotes:</p>
+        <ol>
+          <li>Tiene un CPV propio de seguridad informática.</li>
+          <li>Su título contiene una expresión fuerte (por ejemplo «ciberseguridad», «cortafuegos» o «Esquema Nacional de Seguridad»).</li>
+          <li>Tiene un CPV de informática o auditoría y además una expresión de apoyo (por ejemplo «SOC» o «vulnerabilidades»).</li>
+        </ol>
+        <p>Cada licitación muestra la regla que la metió. La lista completa está abajo.</p>
+      </div>
+      <div>
+        <h3>Lo que esta web no ve</h3>
+        <ul>
+          <li><strong>Contratos menores</strong> (por debajo de 15.000 € en servicios y suministros y de 40.000 € en obras, sin IVA): no se incluyen.</li>
+          <li><strong>Plataformas que no agrega PLACSP.</strong> Las comunidades que publican en su propia plataforma solo aparecen si la agregan.</li>
+          <li><strong>Pliegos.</strong> La clasificación lee títulos y CPV, no los pliegos: un contrato de informática general con un lote de seguridad mal titulado se escapa, y alguno que habla de seguridad sin serlo se cuela.</li>
+          <li><strong>Importes.</strong> Presupuesto base de licitación sin IVA; si no lo hay, el valor estimado. El adjudicado es la suma de los importes de adjudicación publicados.</li>
+          <li><strong>Personas físicas.</strong> Los autónomos adjudicatarios no se nombran: se cuentan, pero su nombre y su NIF no se publican aquí aunque estén en PLACSP.</li>
+          <li><strong>Lugar.</strong> La comunidad es la del lugar de ejecución que declara el anuncio, no la sede del organismo.</li>
+        </ul>
+        <h3>Cobertura</h3>
+        <div id="cobertura" class="cobertura"></div>
+      </div>
+    </div>
+    <details class="reglas">
+      <summary>Ver todas las reglas de clasificación</summary>
+      <div id="reglas"></div>
+    </details>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <p>Datos: <a href="https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx">Ministerio de Hacienda, Plataforma de Contratación del Sector Público</a>, reutilizados conforme a la Ley 37/2007 sobre reutilización de la información del sector público. La fuente oficial es siempre el anuncio enlazado.</p>
+    <p>Web y código abiertos: <a href="https://github.com/pedri77/cibercontratacion-abierta">github.com/pedri77/cibercontratacion-abierta</a>. Sin cookies ni analítica. Tipografías Newsreader e IBM Plex (licencia SIL OFL).</p>
+  </div>
+</footer>
+</body>
+</html>
