@@ -112,7 +112,7 @@ def main():
     ap.add_argument("--fuente", choices=sorted(FUENTES), required=True)
     ap.add_argument("--periodo", required=True, help="AAAAMM o AAAA")
     ap.add_argument("--salida", required=True)
-    ap.add_argument("--zip", help="ZIP ya descargado (pruebas)")
+    ap.add_argument("--zip", help="ZIP ya descargado (PLACSP a mano)")
     a = ap.parse_args()
     if not (a.periodo.isdigit() and len(a.periodo) in (4, 6)):
         sys.exit("periodo debe ser AAAAMM o AAAA")

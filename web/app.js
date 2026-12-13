@@ -17,7 +17,7 @@ const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "o
 function euros(v, corto = true) {
   if (v == null) return "sin importe";
   if (!corto) return nf.format(Math.round(v)) + " €";
-  if (v >= 1e9) return (v / 1e9).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " mil M€";
+  if (v >= 1e8) return Math.round(v / 1e6).toLocaleString("es-ES", { useGrouping: "always" }) + " M€";
   if (v >= 1e6) return (v / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " M€";
   if (v >= 1e3) return Math.round(v / 1e3).toLocaleString("es-ES") + " mil €";
   return nf.format(Math.round(v)) + " €";
@@ -307,7 +307,9 @@ function rankings() {
 
 function metodo() {
   const m = est.meta;
-  $("#fuentes").innerHTML = Object.values(m.fuentes || {}).map((t) => `<li>${esc(t)}</li>`).join("") ||
+  const conDatos = new Set((m.cobertura || []).filter((c) => c.estado === "ok").map((c) => c.fuente));
+  $("#fuentes").innerHTML = Object.entries(m.fuentes || {}).map(([k, t]) =>
+    `<li>${esc(t)}${conDatos.has(k) ? "" : " <em>(aún sin datos cargados)</em>"}</li>`).join("") ||
     "<li>Perfiles del contratante alojados en PLACSP</li><li>Plataformas autonómicas agregadas a PLACSP</li>";
   const cob = m.cobertura || [];
   const periodo = (c) => (c.periodo === "acumulado" ? `${fechaLarga(iso8(c.desde))} a ${fechaLarga(iso8(c.hasta))}` : c.periodo);
