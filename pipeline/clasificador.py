@@ -32,7 +32,8 @@ CPV_APOYO_PREFIJOS = ("72", "48", "302", "324", "79212", "79132", "80533", "8055
 # Categoría, expresiones fuertes (bastan solas) y de apoyo (necesitan CPV de apoyo).
 CATEGORIAS = [
     ("soc", "SOC y seguridad gestionada", [
-        "centro de operaciones de seguridad", "security operations center", "seguridad gestionada",
+        "centro de operaciones de seguridad", "centro de operaciones de ciberseguridad", "security operations center",
+        "oficina de ciberseguridad", "oficina tecnica de seguridad", "seguridad gestionada",
         "servicios gestionados de seguridad", "monitorizacion de la seguridad", "monitorizacion de seguridad",
         "respuesta a incidentes de seguridad", "respuesta ante incidentes de ciberseguridad", "csirt", "cert",
     ], ["soc", "mdr", "vigilancia digital"]),

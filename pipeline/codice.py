@@ -12,6 +12,7 @@ ESTADOS = {
     "ADJ": "Adjudicada",
     "RES": "Resuelta",
     "ANUL": "Anulada",
+    "CERR": "Plazo cerrado, sin adjudicación publicada",
 }
 
 TIPOS = {
@@ -42,9 +43,14 @@ NUTS2 = {
 # una persona física, DNI (8 cifras + letra) o NIE (X, Y, Z + 7 cifras + letra) o NIF K, L, M.
 CIF = re.compile(r"^[ABCDEFGHJNPQRSUVW]\d{7}[0-9A-J]$")
 PERSONA = re.compile(r"^(?:\d{8}[A-Z]|[XYZKLM]\d{7}[A-Z])$")
+# Señales de persona jurídica en el nombre, en cualquier posición (formas sociales y palabras de empresa).
 FORMA_SOCIAL = re.compile(
-    r"(?<![a-z])(s\.?\s?l\.?\s?u?\.?|s\.?\s?a\.?\s?u?\.?|s\.?\s?l\.?\s?l\.?|s\.?\s?coop\.?|u\.?t\.?e\.?|a\.?i\.?e\.?|"
-    r"gmbh|ltd|limited|inc|llc|b\.?v\.?|n\.?v\.?|s\.?p\.?a\.?|s\.?a\.?s\.?|s\.?r\.?l\.?|ag|plc|oy|ab)\.?$",
+    r"(?<![a-z0-9])(s\.?\s?l\.?\s?u?|s\.?\s?a\.?\s?u?|s\.?\s?l\.?\s?l|s\.?\s?coop|u\.?t\.?e|a\.?i\.?e|"
+    r"gmbh|ltd|limited|inc|llc|corp|b\.?v|n\.?v|s\.?p\.?a|s\.?a\.?s|s\.?r\.?l|sarl|ag|plc|oy|ab|a/s|d\.?o\.?o|"
+    r"sociedad|societe|societ[aà]|company|compa[nñ][ií]a|group|grupo|holding|international|internacional|"
+    r"electronics|products|solutions|soluciones|systems|sistemas|technolog\w*|tecnolog\w*|consulting|"
+    r"consultor\w*|services|servicios|ingenier\w*|telecom\w*|comunicaciones|networks|software|"
+    r"fundaci[oó]n|asociaci[oó]n|universidad|instituto|cooperativa)(?![a-z0-9])",
     re.I,
 )
 
@@ -109,21 +115,26 @@ def limpiar_titulo(t):
 
 
 def adjudicatario(resultado):
-    """{'nombre', 'nif'} si es persona jurídica; 'persona' si es (o puede ser) persona física."""
     parte = hijo(resultado, "WinningParty")
     if parte is None:
         return None
-    nombre = texto(parte, "PartyName", "Name")
-    nif = (texto(parte, "PartyIdentification", "ID") or "").upper().replace("-", "").replace(" ", "")
+    return clasificar_adjudicatario(texto(parte, "PartyName", "Name"), texto(parte, "PartyIdentification", "ID"))
+
+
+def clasificar_adjudicatario(nombre, nif):
+    """{'nombre', 'nif'} si es persona jurídica; 'persona' si es (o puede ser) persona física."""
+    nombre = (nombre or "").strip() or None
+    nif = (nif or "").upper().replace("-", "").replace(" ", "")
     nif = nif[2:] if nif.startswith("ES") and len(nif) == 11 else nif
     if not nombre and not nif:
         return None
-    if nif and PERSONA.match(nif):
+    # Un DNI o NIE, o un identificador enmascarado (TED los publica así), es de persona física.
+    if nif and (PERSONA.match(nif) or "*" in nif):
         return "persona"
     if nif and CIF.match(nif):
         return {"nombre": nombre, "nif": nif}
     # Sin NIF español reconocible: solo se publica si el nombre lleva forma social.
-    if nombre and FORMA_SOCIAL.search(nombre.strip().rstrip(".,")):
+    if nombre and FORMA_SOCIAL.search(nombre):
         return {"nombre": nombre, "nif": nif or None}
     return "persona"
 

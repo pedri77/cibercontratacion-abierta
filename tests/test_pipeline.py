@@ -45,6 +45,20 @@ class Clasificador(unittest.TestCase):
         self.assertIsNone(clasificador.clasificar(["Suministro de mobiliario"], ["39160000"]))
 
 
+class Adjudicatarios(unittest.TestCase):
+    def test_reglas(self):
+        import codice
+        f = codice.clasificar_adjudicatario
+        self.assertEqual(f("Empresa Inventada, S.L.", "B00000000")["nif"], "B00000000")
+        self.assertEqual(f("Nombre Apellido", "00000000T"), "persona")
+        self.assertEqual(f("Nombre Apellido", "***0000**"), "persona")
+        self.assertEqual(f("Nombre Apellido", ""), "persona")
+        self.assertEqual(f("Nombre Apellido, S.L.", "X0000000T"), "persona")  # un NIE nunca es empresa
+        self.assertIsInstance(f("Inventada Group d.o.o.", "SI00000000"), dict)
+        self.assertIsInstance(f("UTE Inventada Uno-Dos", "000000"), dict)
+        self.assertIsInstance(f("Inventada Societe Anonyme", "FR00000000000"), dict)
+
+
 class Ingesta(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

@@ -1,5 +1,6 @@
-# Descarga los archivos de PLACSP, guarda las licitaciones de ciberseguridad y publica la web.
-# Semanal (lunes): mes en curso y mes anterior. A mano: los periodos que se pidan (AAAAMM o AAAA).
+# Actualiza los datos de TED (automático) y publica la web.
+# PLACSP bloquea las descargas automáticas desde el 13-12-2026: sus archivos se procesan a mano (ver README).
+# Semanal (lunes): las últimas 6 semanas de TED. A mano: desde la fecha que se indique.
 name: Actualizar datos
 
 on:
@@ -7,14 +8,10 @@ on:
     - cron: '30 4 * * 1'
   workflow_dispatch:
     inputs:
-      periodos:
-        description: 'Periodos separados por espacios (AAAAMM o AAAA). Vacío: mes en curso y anterior'
+      desde:
+        description: 'TED desde (AAAAMMDD). Vacío: últimas 6 semanas'
         required: false
         default: ''
-      fuentes:
-        description: 'Fuentes separadas por espacios'
-        required: false
-        default: 'placsp agregadas'
 
 permissions:
   contents: read
@@ -24,56 +21,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  plan:
-    runs-on: ubuntu-24.04
-    outputs:
-      matriz: ${{ steps.m.outputs.matriz }}
-    steps:
-      - id: m
-        env:
-          PERIODOS: ${{ inputs.periodos }}
-          FUENTES: ${{ inputs.fuentes || 'placsp agregadas' }}
-        run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import datetime as dt, json, os, re
-          periodos = os.environ.get("PERIODOS", "").split()
-          if not periodos:
-              hoy = dt.date.today().replace(day=1)
-              antes = (hoy - dt.timedelta(days=1)).replace(day=1)
-              periodos = [antes.strftime("%Y%m"), hoy.strftime("%Y%m")]
-          fuentes = os.environ["FUENTES"].split()
-          assert all(re.fullmatch(r"\d{4}(\d{2})?", p) for p in periodos), periodos
-          assert set(fuentes) <= {"placsp", "agregadas"}, fuentes
-          print("matriz=" + json.dumps({"include": [{"fuente": f, "periodo": p} for f in fuentes for p in periodos]}))
-          PY
-
-  ingesta:
-    needs: plan
-    runs-on: ubuntu-24.04
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix: ${{ fromJson(needs.plan.outputs.matriz) }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: 'pip install --require-hashes --only-binary :all: -r requirements.txt'
-      - run: python -I pipeline/ingesta.py --fuente "${{ matrix.fuente }}" --periodo "${{ matrix.periodo }}" --salida "lotes/${{ matrix.fuente }}-${{ matrix.periodo }}.json"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lote-${{ matrix.fuente }}-${{ matrix.periodo }}
-          path: lotes/
-          retention-days: 7
-
   publicar:
-    needs: ingesta
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:
@@ -83,11 +33,13 @@ jobs:
           python-version: '3.12'
       - run: 'pip install --require-hashes --only-binary :all: -r requirements.txt'
       - run: python -m unittest discover -s tests
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: lote-*
-          path: lotes/
-          merge-multiple: true
+      - name: Descargar TED
+        env:
+          DESDE: ${{ inputs.desde }}
+        run: |
+          if [ -z "$DESDE" ]; then DESDE=$(date -u -d '42 days ago' +%Y%m%d); fi
+          case "$DESDE" in [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]) ;; *) echo "fecha no válida"; exit 1;; esac
+          python -I pipeline/ted.py --desde "$DESDE" --salida lotes/ted.json
       - run: python -I pipeline/publicar.py lotes/*.json
       - name: Guardar datos
         run: |

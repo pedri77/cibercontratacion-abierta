@@ -6,6 +6,7 @@
 const LICITANTE_URL = "";
 
 const POR_PAGINA = 25;
+const FUENTE = { ted: "TED", placsp: "PLACSP", agregadas: "PLACSP (plataforma autonómica)" };
 const est = { datos: [], meta: {}, medida: "n", pagina: 0, filtradas: [] };
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -30,6 +31,7 @@ function fechaLarga(iso) {
 function enlaceSeguro(u) {
   try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch { return null; }
 }
+function iso8(s) { return s && s.length === 8 ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : s; }
 function sinTildes(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
 
 async function cargar() {
@@ -154,6 +156,7 @@ function lista() {
         <span>${esc(fechaLarga(x._f))}</span>
         ${x.ccaa ? `<span>${esc(x.ccaa)}</span>` : ""}
         ${gana ? `<span>Gana: ${gana}</span>` : ""}
+        <span>Fuente: ${esc(FUENTE[x.fuente] || x.fuente)}${x.url_ted && enlaceSeguro(x.url_ted) ? ` · <a href="${esc(enlaceSeguro(x.url_ted))}" rel="noopener">también en TED</a>` : ""}</span>
         <span class="motivo" title="Regla que la clasificó como ciberseguridad">Por ${esc(x.motivo)}</span>
       </p></li>`;
   }).join("") : `<li class="vacio">${est.datos.length ? "Ninguna licitación cumple esos filtros." : "Sin datos todavía."}</li>`;
@@ -307,8 +310,9 @@ function metodo() {
   $("#fuentes").innerHTML = Object.values(m.fuentes || {}).map((t) => `<li>${esc(t)}</li>`).join("") ||
     "<li>Perfiles del contratante alojados en PLACSP</li><li>Plataformas autonómicas agregadas a PLACSP</li>";
   const cob = m.cobertura || [];
+  const periodo = (c) => (c.periodo === "acumulado" ? `${fechaLarga(iso8(c.desde))} a ${fechaLarga(iso8(c.hasta))}` : c.periodo);
   $("#cobertura").innerHTML = cob.length ? `<table><thead><tr><th>Fuente</th><th>Periodo</th><th class="n">Anuncios leídos</th><th class="n">Ciber</th><th>Revisado</th></tr></thead><tbody>${
-    cob.map((c) => `<tr><td>${esc(c.fuente)}</td><td>${esc(c.periodo)}</td>${
+    cob.map((c) => `<tr><td>${esc(FUENTE[c.fuente] || c.fuente)}</td><td>${esc(periodo(c))}</td>${
       c.estado === "ok"
         ? `<td class="n">${nf.format(c.entradas_leidas || 0)}</td><td class="n">${nf.format(c.ciber || 0)}</td>`
         : `<td colspan="2" class="error">${esc(c.estado)}${c.error ? ": " + esc(c.error) : ""}</td>`

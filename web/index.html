@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CiberContratación · Qué compra el sector público español en ciberseguridad</title>
-<meta name="description" content="Licitaciones públicas de ciberseguridad en España, con datos abiertos de la Plataforma de Contratación del Sector Público: quién compra, qué compra, por cuánto y quién gana. Actualizado cada semana.">
+<meta name="description" content="Licitaciones públicas de ciberseguridad en España, con datos abiertos de TED y de la Plataforma de Contratación del Sector Público: quién compra, qué compra, por cuánto y quién gana. Actualizado cada semana.">
 <link rel="canonical" href="https://pedri77.github.io/cibercontratacion-abierta/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="CiberContratación · licitaciones públicas de ciberseguridad">
-<meta property="og:description" content="Quién compra ciberseguridad en el sector público español, qué compra, por cuánto y quién gana. Datos abiertos de PLACSP, actualizados cada semana.">
+<meta property="og:description" content="Quién compra ciberseguridad en el sector público español, qué compra, por cuánto y quién gana. Datos abiertos de TED y PLACSP, actualizados cada semana.">
 <meta property="og:url" content="https://pedri77.github.io/cibercontratacion-abierta/">
 <meta property="og:image" content="https://pedri77.github.io/cibercontratacion-abierta/og.png">
 <meta property="og:image:width" content="1200">
@@ -41,9 +41,9 @@
 
 <main>
   <section class="portada ancho">
-    <p class="antetitulo mono">Datos abiertos · Plataforma de Contratación del Sector Público</p>
+    <p class="antetitulo mono">Datos abiertos · TED y Plataforma de Contratación del Sector Público</p>
     <h1>Qué compra el sector público español en ciberseguridad</h1>
-    <p class="entradilla">Cada licitación de ciberseguridad publicada en la Plataforma de Contratación del Sector Público y en las plataformas autonómicas que agrega: quién la convoca, qué pide, por cuánto y quién se la lleva. Con enlace al anuncio oficial y las reglas de clasificación a la vista.</p>
+    <p class="entradilla">Las licitaciones públicas de ciberseguridad en España: quién las convoca, qué piden, por cuánto y quién se las lleva. Con enlace al anuncio oficial y las reglas de clasificación a la vista.</p>
     <dl class="cifras" id="cifras" aria-live="polite">
       <div><dt>Licitaciones</dt><dd class="mono" data-cifra="total">·</dd></div>
       <div><dt>Presupuesto licitado, sin IVA</dt><dd class="mono" data-cifra="importe">·</dd></div>
@@ -122,9 +122,11 @@
     <div class="dos">
       <div>
         <h3>De dónde salen los datos</h3>
-        <p>De los archivos de datos abiertos que publica el Ministerio de Hacienda con todos los anuncios de la Plataforma de Contratación del Sector Público (PLACSP), en formato CODICE:</p>
+        <p>De dos fuentes oficiales de datos abiertos:</p>
         <ul id="fuentes"></ul>
-        <p>Cada semana se descargan el mes en curso y el anterior, se recorren todos los anuncios y se guardan solo los de ciberseguridad. De cada expediente queda su última versión.</p>
+        <p><strong>TED</strong> (el Diario Oficial de la UE) se consulta cada lunes de forma automática. Solo recoge los contratos que superan los umbrales europeos: en servicios y suministros, a partir de unos 140.000 a 220.000 € sin IVA según el tipo de comprador; en obras, a partir de unos 5,4 millones.</p>
+        <p><strong>PLACSP</strong> (la Plataforma de Contratación del Sector Público) tiene todos los contratos, también los pequeños, pero bloquea las descargas automáticas: sus archivos mensuales se incorporan a mano. Cuando un expediente está en las dos, se muestra el de PLACSP con enlace también a TED.</p>
+        <p>De cada expediente queda su última versión: si se convocó y después se adjudicó, aparece una sola vez, con el adjudicatario.</p>
         <h3>Qué cuenta como ciberseguridad</h3>
         <p>Una licitación entra si cumple una de estas tres condiciones. El texto se compara sin tildes, en minúsculas y por palabras completas, con el título del expediente y los de sus lotes:</p>
         <ol>
@@ -138,9 +140,10 @@
         <h3>Lo que esta web no ve</h3>
         <ul>
           <li><strong>Contratos menores</strong> (por debajo de 15.000 € en servicios y suministros y de 40.000 € en obras, sin IVA): no se incluyen.</li>
+          <li><strong>Contratos pequeños de los meses sin archivo de PLACSP.</strong> La tabla de cobertura dice qué meses de PLACSP están incorporados; fuera de ellos solo están los contratos que llegan a TED.</li>
           <li><strong>Plataformas que no agrega PLACSP.</strong> Las comunidades que publican en su propia plataforma solo aparecen si la agregan.</li>
-          <li><strong>Pliegos.</strong> La clasificación lee títulos y CPV, no los pliegos: un contrato de informática general con un lote de seguridad mal titulado se escapa, y alguno que habla de seguridad sin serlo se cuela.</li>
-          <li><strong>Importes.</strong> Presupuesto base de licitación sin IVA; si no lo hay, el valor estimado. El adjudicado es la suma de los importes de adjudicación publicados.</li>
+          <li><strong>Pliegos.</strong> La clasificación lee títulos y CPV, no los pliegos: un contrato de informática general con un lote de seguridad mal titulado se escapa, y alguno que habla de seguridad sin serlo se cuela. Los contratos mixtos (por ejemplo, telecomunicaciones con ciberseguridad) entran con su importe completo.</li>
+          <li><strong>Importes.</strong> Sin IVA. En PLACSP, presupuesto base de licitación (si no lo hay, el valor estimado); en TED, el valor estimado del procedimiento, que puede incluir prórrogas. El adjudicado es la suma de los importes de adjudicación publicados.</li>
           <li><strong>Personas físicas.</strong> Los autónomos adjudicatarios no se nombran: se cuentan, pero su nombre y su NIF no se publican aquí aunque estén en PLACSP.</li>
           <li><strong>Lugar.</strong> La comunidad es la del lugar de ejecución que declara el anuncio, no la sede del organismo.</li>
         </ul>
@@ -157,7 +160,7 @@
 
 <footer class="pie">
   <div class="ancho">
-    <p>Datos: <a href="https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx">Ministerio de Hacienda, Plataforma de Contratación del Sector Público</a>, reutilizados conforme a la Ley 37/2007 sobre reutilización de la información del sector público. La fuente oficial es siempre el anuncio enlazado.</p>
+    <p>Datos: <a href="https://ted.europa.eu/">TED, Oficina de Publicaciones de la Unión Europea</a> (reutilización conforme a la Decisión 2011/833/UE) y <a href="https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx">Ministerio de Hacienda, Plataforma de Contratación del Sector Público</a> (Ley 37/2007). La fuente oficial es siempre el anuncio enlazado.</p>
     <p>Web y código abiertos: <a href="https://github.com/pedri77/cibercontratacion-abierta">github.com/pedri77/cibercontratacion-abierta</a>. Sin cookies ni analítica. Tipografías Newsreader e IBM Plex (licencia SIL OFL).</p>
   </div>
 </footer>
