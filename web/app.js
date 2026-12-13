@@ -3,7 +3,7 @@
 "use strict";
 
 // Enlace a Licitante. Vacío: el bloque se muestra sin enlace.
-const LICITANTE_URL = "";
+const LICITANTE_URL = "https://licitante.st4rtup.com/";
 
 const POR_PAGINA = 25;
 const FUENTE = { ted: "TED", placsp: "PLACSP", agregadas: "PLACSP (plataforma autonómica)" };
