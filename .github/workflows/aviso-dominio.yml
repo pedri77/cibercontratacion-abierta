@@ -1,0 +1,57 @@
+# Aviso de caducidad de st4rtup.com, que aloja licitante.st4rtup.com (enlazado desde esta web).
+# Cada lunes consulta la fecha en el RDAP oficial de Verisign. Si faltan menos de 45 días, abre una
+# incidencia (GitHub la envía por correo al dueño del repo). No abre otra si ya hay una abierta.
+name: Aviso de caducidad del dominio
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-24.04
+    env:
+      DOMINIO: st4rtup.com
+      DIAS: '45'
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Consultar caducidad
+        id: rdap
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt, json, os, urllib.request
+          d = os.environ["DOMINIO"]
+          with urllib.request.urlopen(f"https://rdap.verisign.com/com/v1/domain/{d}", timeout=30) as r:
+              datos = json.load(r)
+          fin = next(e["eventDate"] for e in datos["events"] if e["eventAction"] == "expiration")
+          quedan = (dt.datetime.fromisoformat(fin.replace("Z", "+00:00")) - dt.datetime.now(dt.timezone.utc)).days
+          print(f"caduca={fin[:10]}")
+          print(f"quedan={quedan}")
+          PY
+      - name: Abrir aviso
+        if: ${{ fromJSON(steps.rdap.outputs.quedan) < fromJSON(env.DIAS) }}
+        env:
+          CADUCA: ${{ steps.rdap.outputs.caduca }}
+          QUEDAN: ${{ steps.rdap.outputs.quedan }}
+        run: |
+          titulo="Renovar $DOMINIO: caduca el $CADUCA"
+          if gh issue list --state open --search "in:title Renovar $DOMINIO" --json number --jq 'length' | grep -qv '^0$'; then
+            echo "Ya hay un aviso abierto"; exit 0
+          fi
+          gh issue create --title "$titulo" --body "Quedan $QUEDAN días para que caduque **$DOMINIO** (Namecheap).
+
+          Lo usa Licitante (licitante.st4rtup.com), enlazado desde esta web y desde el portfolio. Si caduca, quien lo compre controlará esa dirección.
+
+          - Renovarlo en Namecheap y activar la renovación automática.
+          - Si se decide soltarlo: antes, mover Licitante a otro dominio y cambiar los enlaces.
+
+          Cierra esta incidencia cuando esté renovado."
+      - name: Sin aviso
+        if: ${{ fromJSON(steps.rdap.outputs.quedan) >= fromJSON(env.DIAS) }}
+        run: echo "Faltan ${{ steps.rdap.outputs.quedan }} días (caduca ${{ steps.rdap.outputs.caduca }})"
