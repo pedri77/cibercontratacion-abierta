@@ -59,6 +59,31 @@ class Adjudicatarios(unittest.TestCase):
         self.assertIsInstance(f("Inventada Societe Anonyme", "FR00000000000"), dict)
 
 
+class Ted(unittest.TestCase):
+    def test_titulo(self):
+        import ted
+        self.assertEqual(ted.titulo_limpio("España – Servicios – Oficina de ciberseguridad"), "Oficina de ciberseguridad")
+        self.assertIsNone(ted.titulo_limpio("Bélgica, Francia, España – Servicios – Algo"))
+
+    def test_registro_y_union(self):
+        import ted
+        base = {"procedure-identifier": "p1", "notice-title": {"spa": "España – Servicios – Centro de operaciones de seguridad"},
+                "classification-cpv": ["72000000"], "buyer-name": {"spa": ["Organismo Inventado"]},
+                "place-of-performance": ["ES300", "ESP"], "contract-nature": ["services"],
+                "links": {"html": {"SPA": "https://ted.europa.eu/es/notice/-/detail/1-2026"}}}
+        cn = dict(base, **{"publication-number": "1-2026", "notice-type": "cn-standard", "publication-date": "2026-01-02+01:00",
+                           "estimated-value-proc": "100000"})
+        can = dict(base, **{"publication-number": "2-2026", "notice-type": "can-standard", "publication-date": "2026-03-02+01:00",
+                            "total-value": 90000, "winner-name": {"spa": ["Empresa Inventada, S.L.", "Nombre Apellido"]},
+                            "winner-identifier": ["B00000000", "00000000T"]})
+        filas = ted.unir([ted.a_registro(cn), ted.a_registro(can)])
+        self.assertEqual(len(filas), 1)
+        f = filas[0]
+        self.assertEqual((f["id"], f["estado"], f["importe"], f["adjudicado"]), ("ted:p1", "ADJ", 100000.0, 90000.0))
+        self.assertEqual((f["publicado"], f["ccaa"], f["categoria"], f["personas_fisicas"]), ("2026-01-02", "Comunidad de Madrid", "soc", 1))
+        self.assertEqual([e["nif"] for e in f["empresas"]], ["B00000000"])
+
+
 class Ingesta(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

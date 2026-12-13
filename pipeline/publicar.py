@@ -55,6 +55,9 @@ def quitar_duplicados_ted(filas):
 
 def main(rutas):
     filas = {f["id"]: f for f in leer(DATOS / "licitaciones.json", [])}
+    for f in filas.values():
+        if f.get("expediente"):
+            f["expediente"] = codice.DNI_NIE.sub("[oculto]", f["expediente"])
     meta = leer(DATOS / "meta.json", {})
     cobertura = {(c["fuente"], c["periodo"]): c for c in meta.get("cobertura", [])}
 
@@ -79,7 +82,11 @@ def main(rutas):
         for r in registros:
             previo = filas.get(r["id"])
             if previo is None or (r["actualizado"] or "") >= (previo["actualizado"] or ""):
-                filas[r["id"]] = {k: r.get(k) for k in CAMPOS}
+                fila = {k: r.get(k) for k in CAMPOS}
+                if fila.get("expediente"):
+                    # Algunos números de expediente llevan dentro algo con forma de DNI o NIE.
+                    fila["expediente"] = codice.DNI_NIE.sub("[oculto]", fila["expediente"])
+                filas[r["id"]] = fila
 
     filas = quitar_duplicados_ted(filas)
     lista = sorted(filas.values(), key=lambda f: (f["publicado"] or f["actualizado"] or "", f["id"]), reverse=True)

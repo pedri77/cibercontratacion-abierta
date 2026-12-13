@@ -78,9 +78,15 @@ def idioma(v):
 
 
 def titulo_limpio(t):
-    # TED antepone «España – <descripción del CPV principal> – »: se quita.
+    """Quita el prefijo «España – <descripción del CPV principal> – » que antepone TED.
+
+    None si el prefijo es de otro país o de varios: compras conjuntas o de instituciones
+    europeas en las que España es solo uno de los participantes.
+    """
     partes = (t or "").split(" – ", 2)
-    return partes[2] if len(partes) == 3 and partes[0].strip() in ("España", "Spain") else t
+    if len(partes) == 3:
+        return partes[2] if partes[0].strip() in ("España", "Spain") else None
+    return t
 
 
 def numero(v):
@@ -124,6 +130,8 @@ def empresas(n):
 
 def a_registro(n):
     titulo = titulo_limpio(idioma(n.get("notice-title")))
+    if not titulo:
+        return None
     cpvs = sorted(set(n.get("classification-cpv") or []))
     res = clasificador.clasificar([titulo], cpvs)
     if not res:
