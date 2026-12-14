@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-13T10:13Z",
+ "actualizado": "2026-12-14T21:23Z",
  "total": 1087,
  "fuentes": {
   "ted": "TED, Diario Oficial de la Unión Europea: contratos que superan los umbrales europeos (actualización semanal automática)",
@@ -12,12 +12,12 @@
    "periodo": "acumulado",
    "url": "https://api.ted.europa.eu/v3/notices/search",
    "estado": "ok",
-   "entradas_leidas": 9538,
-   "segundos": 181.8,
+   "entradas_leidas": 349,
+   "segundos": 14.9,
    "desde": "20240101",
-   "hasta": "20261213",
-   "ciber": 1087,
-   "revisado": "2026-12-13"
+   "hasta": "20261214",
+   "ciber": 59,
+   "revisado": "2026-12-14"
   }
  ],
  "categorias": {
